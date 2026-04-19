@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sohel Ahmed — Engineering Portfolio</title>
+<title>Sohel Ahmmed — Engineering Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -16,6 +16,21 @@
     --muted: #6b7280;
     --border: rgba(245,166,35,0.15);
     --card: rgba(255,255,255,0.03);
+    --nav-bg: rgba(10,12,15,0.85);
+  }
+
+  /* ── LIGHT MODE ── */
+  html.light {
+    --bg: #f5f5f0;
+    --bg2: #eceae3;
+    --bg3: #e2dfd6;
+    --accent: #d4870a;
+    --accent2: #008f72;
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: rgba(212,135,10,0.2);
+    --card: rgba(0,0,0,0.03);
+    --nav-bg: rgba(245,245,240,0.9);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,9 +59,10 @@
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     padding: 1.2rem 4rem;
     display: flex; align-items: center; justify-content: space-between;
-    background: rgba(10,12,15,0.85);
+    background: var(--nav-bg);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
   }
   .nav-logo {
     font-family: 'Bebas Neue', sans-serif;
@@ -65,6 +81,29 @@
     transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--accent); }
+
+  /* ── THEME TOGGLE ── */
+  .theme-toggle {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    background: rgba(245,166,35,0.08);
+    transform: rotate(20deg);
+  }
+
+  /* ── SMOOTH TRANSITION FOR THEME CHANGE ── */
+  body, nav, section, .stats-bar, .skill-card, .cert-card, .target-card, .detail-row, footer {
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
 
   /* ── HERO ── */
   #hero {
@@ -501,6 +540,7 @@
     <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
   </div>
+  <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
 </nav>
 
 <!-- HERO -->
@@ -793,13 +833,13 @@
   </div>
   <p class="contact-sub reveal">Open to Trainee, Intern, Assistant & Service Engineer opportunities across my target sectors in Bangladesh and beyond.</p>
   <div class="contact-links reveal">
-    <a href="https://www.linkedin.com/in/sohelahmmed" class="contact-link" target="_blank">
+    <a href="https://www.linkedin.com/in/sohelahmmed/" class="contact-link" target="_blank">
       <span>💼</span> LinkedIn Profile
     </a>
     <a href="mailto:sohelahmmed.uber@gmail.com" class="contact-link">
       <span>✉️</span> Email Me
     </a>
-    <a href="https://drive.google.com/drive/folders/1vof5RbozPovVs40wkbeODpRF1O64lnD8?usp=sharing" class="contact-link">
+    <a href="https://drive.google.com/drive/folders/1vof5RbozPovVs40wkbeODpRF1O64lnD8?usp=sharing" class="contact-link" target="_blank">
       <span>📄</span> Download CV
     </a>
   </div>
@@ -807,7 +847,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">SOHEL AHMED</div>
+  <div class="footer-logo">SOHEL AHMMED</div>
   <div class="footer-text">B.Sc EEE · PLC & Automation · IDEB Member · Bangladesh</div>
 </footer>
 
@@ -822,6 +862,24 @@
     });
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
+
+  // Dark / Light Mode Toggle
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  // Load saved preference
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') {
+    html.classList.add('light');
+    toggle.textContent = '☀️';
+  }
+
+  toggle.addEventListener('click', () => {
+    html.classList.toggle('light');
+    const isLight = html.classList.contains('light');
+    toggle.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
 </script>
 </body>
 </html>
